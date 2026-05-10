@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج التقديم — جائزة متأهب الصحة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #00A878;
+    --emerald-dark: #007A58;
+    --emerald-light: #00D49A;
+    --gold: #C9A84C;
+    --gold-light: #F0C96A;
+    --midnight: #0A1628;
+    --navy: #0F2044;
+    --glass: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.10);
+    --text-primary: #F0F4FF;
+    --text-secondary: rgba(240,244,255,0.65);
+    --text-muted: rgba(240,244,255,0.35);
+    --input-bg: rgba(255,255,255,0.06);
+    --input-border: rgba(255,255,255,0.12);
+    --input-focus: rgba(0,168,120,0.4);
+    --error: #FB7185;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--midnight);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  .bg-canvas {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 10%, rgba(0,168,120,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 90% 85%, rgba(201,168,76,0.10) 0%, transparent 55%),
+      var(--midnight);
+  }
+
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,168,120,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,168,120,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative; z-index: 10;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .header-logo { display: flex; align-items: center; gap: 12px; }
+
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(0,168,120,0.35);
+  }
+
+  .logo-text-main { font-size: 15px; font-weight: 700; }
+  .logo-text-sub { font-size: 11px; color: var(--text-muted); }
+
+  .header-badge {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 14px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.07);
+    border-radius: 100px;
+    font-size: 12px; color: var(--gold-light);
+  }
+
+  .badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    position: relative; z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    margin-bottom: 40px;
+  }
+
+  .progress-steps {
+    display: flex; align-items: center; gap: 0;
+    margin-bottom: 12px;
+  }
+
+  .step-item {
+    display: flex; align-items: center; flex: 1;
+  }
+
+  .step-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    border: 2px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text-muted);
+    transition: all 0.3s;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .step-circle.active {
+    border-color: var(--emerald);
+    background: rgba(0,168,120,0.15);
+    color: var(--emerald-light);
+    box-shadow: 0 0 16px rgba(0,168,120,0.25);
+  }
+
+  .step-circle.done {
+    border-color: var(--emerald);
+    background: var(--emerald);
+    color: #fff;
+  }
+
+  .step-line {
+    flex: 1; height: 2px;
+    background: var(--glass-border);
+    margin: 0 6px;
+    transition: background 0.3s;
+  }
+
+  .step-line.done { background: var(--emerald); }
+
+  .step-labels {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0;
+  }
+
+  .step-label {
+    font-size: 11px; color: var(--text-muted);
+    text-align: center;
+    width: 36px;
+    transition: color 0.3s;
+  }
+
+  .step-label.active { color: var(--emerald-light); }
+  .step-label.done { color: var(--text-secondary); }
+
+  /* ── FORM CARD ── */
+  .form-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(16px);
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .form-card.active { display: block; }
+
+  @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+  .card-header { margin-bottom: 32px; }
+  .card-step-num { font-size: 12px; color: var(--emerald); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+  .card-title { font-family: 'Tajawal', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .card-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── FIELDS ── */
+  .field-group { margin-bottom: 24px; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px; font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  label span.req { color: var(--emerald); margin-right: 3px; }
+  label span.opt { color: var(--text-muted); font-weight: 400; font-size: 11px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+    transition: all 0.25s;
+    -webkit-appearance: none;
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--emerald);
+    background: rgba(0,168,120,0.06);
+    box-shadow: 0 0 0 3px rgba(0,168,120,0.12);
+  }
+
+  input.error, select.error, textarea.error {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(251,113,133,0.12);
+  }
+
+  .error-msg { font-size: 12px; color: var(--error); margin-top: 5px; display: none; }
+  .error-msg.show { display: block; }
+
+  select { cursor: pointer; }
+  select option { background: var(--navy); color: var(--text-primary); }
+
+  textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+  /* ── CATEGORY CARDS ── */
+  .category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .category-card {
+    border: 2px solid var(--glass-border);
+    background: var(--input-bg);
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .category-card:hover { border-color: rgba(0,168,120,0.3); background: rgba(0,168,120,0.05); }
+
+  .category-card.selected {
+    border-color: var(--emerald);
+    background: rgba(0,168,120,0.1);
+    box-shadow: 0 0 20px rgba(0,168,120,0.15);
+  }
+
+  .category-card input[type="radio"] { display: none; }
+
+  .cat-icon { font-size: 26px; margin-bottom: 10px; }
+  .cat-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .cat-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  .cat-check {
+    position: absolute; top: 12px; left: 12px;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--glass-border);
+    background: var(--glass);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    transition: all 0.25s;
+  }
+
+  .category-card.selected .cat-check {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #fff;
+  }
+
+  /* ── APPLICANT TYPE ── */
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .type-card {
+    border: 2px solid var(--glass-border);
+    background: var(--input-bg);
+    border-radius: 14px;
+    padding: 20px 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+  }
+
+  .type-card:hover { border-color: rgba(0,168,120,0.3); }
+  .type-card.selected { border-color: var(--emerald); background: rgba(0,168,120,0.1); }
+  .type-card input { display: none; }
+  .type-icon { font-size: 28px; margin-bottom: 8px; }
+  .type-name { font-size: 13px; font-weight: 700; }
+
+  /* ── SCORE SLIDER ── */
+  .score-wrap { margin-bottom: 24px; }
+
+  .score-row {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 14px;
+    padding: 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+  }
+
+  .score-label { flex: 1; font-size: 13px; color: var(--text-secondary); }
+  .score-label span { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .score-controls { display: flex; align-items: center; gap: 10px; }
+
+  .score-btn {
+    width: 30px; height: 30px; border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text-primary);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  .score-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+
+  .score-val {
+    min-width: 40px; text-align: center;
+    font-size: 16px; font-weight: 700;
+    color: var(--emerald-light);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* ── FILE UPLOAD ── */
+  .upload-zone {
+    border: 2px dashed var(--input-border);
+    border-radius: 14px;
+    padding: 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: var(--input-bg);
+  }
+
+  .upload-zone:hover { border-color: var(--emerald); background: rgba(0,168,120,0.05); }
+  .upload-zone.has-files { border-color: var(--emerald); border-style: solid; }
+
+  .upload-icon { font-size: 36px; margin-bottom: 10px; }
+  .upload-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .upload-desc { font-size: 12px; color: var(--text-muted); }
+  .upload-zone input { display: none; }
+
+  .files-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+
+  .file-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    background: rgba(0,168,120,0.08);
+    border: 1px solid rgba(0,168,120,0.2);
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .file-name { flex: 1; color: var(--text-secondary); }
+  .file-remove { cursor: pointer; color: var(--error); font-size: 14px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px; background: var(--glass-border);
+    margin: 28px 0;
+  }
+
+  .section-sub {
+    font-size: 12px; font-weight: 700; letter-spacing: .12em;
+    color: var(--emerald); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  /* ── TEXTAREA COUNTER ── */
+  .textarea-wrap { position: relative; }
+  .char-count { position: absolute; bottom: 10px; left: 14px; font-size: 11px; color: var(--text-muted); }
+
+  /* ── SUMMARY ── */
+  .summary-card {
+    background: rgba(0,168,120,0.06);
+    border: 1px solid rgba(0,168,120,0.2);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .summary-title { font-size: 14px; font-weight: 700; color: var(--emerald-light); margin-bottom: 16px; }
+
+  .summary-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+
+  .summary-row:last-child { border-bottom: none; }
+  .summary-key { color: var(--text-muted); }
+  .summary-val { color: var(--text-primary); font-weight: 600; }
+
+  .declaration-box {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+
+  .custom-check {
+    width: 18px; height: 18px; border-radius: 5px;
+    border: 2px solid var(--input-border);
+    background: var(--input-bg);
+    flex-shrink: 0; margin-top: 2px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; transition: all 0.2s;
+  }
+
+  .custom-check.checked { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .checkbox-label { font-size: 13px; color: var(--text-secondary); line-height: 1.6; cursor: pointer; }
+
+  /* ── BUTTONS ── */
+  .form-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 32px;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .btn-back {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+  }
+
+  .btn-back:hover { border-color: var(--emerald); color: var(--emerald); }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0,168,120,0.35);
+    flex: 1; justify-content: center;
+  }
+
+  .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,168,120,0.5); }
+
+  .btn-save {
+    background: var(--glass);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+  }
+
+  .btn-save:hover { background: rgba(201,168,76,0.08); }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold), #A07830);
+    color: #fff;
+    flex: 1; justify-content: center;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(201,168,76,0.45); }
+
+  /* ── SUCCESS ── */
+  #successScreen {
+    display: none;
+    text-align: center;
+    padding: 60px 40px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .success-icon {
+    width: 90px; height: 90px;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 42px;
+    margin: 0 auto 24px;
+    box-shadow: 0 0 40px rgba(0,168,120,0.4);
+    animation: pop 0.5s 0.2s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  @keyframes pop { from{transform:scale(0)} to{transform:scale(1)} }
+
+  .success-title { font-family:'Tajawal',sans-serif; font-size:30px; font-weight:900; margin-bottom:12px; }
+  .success-desc { font-size:15px; color:var(--text-secondary); line-height:1.7; max-width:480px; margin:0 auto 32px; }
+
+  .tracking-box {
+    display: inline-block;
+    background: rgba(0,168,120,0.1);
+    border: 1px solid rgba(0,168,120,0.25);
+    border-radius: 12px;
+    padding: 16px 32px;
+    font-size: 13px; color: var(--text-secondary);
+  }
+
+  .tracking-num {
+    font-family:'Tajawal',sans-serif;
+    font-size:28px; font-weight:900;
+    color: var(--emerald-light);
+    letter-spacing: .05em;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px) {
+    header { padding: 14px 16px; }
+    .page-wrap { padding: 32px 12px 60px; }
+    .form-card { padding: 24px 18px; }
+    .field-row { grid-template-columns: 1fr; }
+    .category-grid { grid-template-columns: 1fr; }
+    .type-grid { grid-template-columns: 1fr; }
+    .form-actions { flex-wrap: wrap; }
+    .btn-next, .btn-submit { flex: unset; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="bg-grid"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">
+    <div class="logo-icon">🏥</div>
+    <div>
+      <div class="logo-text-main">متأهب الصحة</div>
+      <div class="logo-text-sub">وزارة الصحة — المملكة العربية السعودية</div>
+    </div>
+  </div>
+  <div class="header-badge">
+    <div class="badge-dot"></div>
+    التقديم مفتوح — ١٤٤٦هـ
+  </div>
+</header>
+
+<!-- FORM PAGE -->
+<div class="page-wrap">
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-steps">
+      <div class="step-item">
+        <div class="step-circle active" id="sc1" onclick="goStep(1)">١</div>
+        <div class="step-line" id="sl1"></div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle" id="sc2" onclick="goStep(2)">٢</div>
+        <div class="step-line" id="sl2"></div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle" id="sc3" onclick="goStep(3)">٣</div>
+        <div class="step-line" id="sl3"></div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle" id="sc4" onclick="goStep(4)">٤</div>
+        <div class="step-line" id="sl4"></div>
+      </div>
+      <div class="step-circle" id="sc5" onclick="goStep(5)">٥</div>
+    </div>
+    <div class="step-labels">
+      <div class="step-label active" id="sl_1">معلومات الجهة</div>
+      <div class="step-label" id="sl_2">فئة الجائزة</div>
+      <div class="step-label" id="sl_3">تفاصيل المبادرة</div>
+      <div class="step-label" id="sl_4">المرفقات</div>
+      <div class="step-label" id="sl_5">المراجعة</div>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 1: معلومات الجهة ═══ -->
+  <div class="form-card active" id="step1">
+    <div class="card-header">
+      <div class="card-step-num">الخطوة ١ من ٥</div>
+      <div class="card-title">معلومات الجهة المتقدمة</div>
+      <div class="card-desc">يرجى إدخال البيانات الأساسية للجهة الصحية أو الفرد المتقدم للجائزة.</div>
+    </div>
+
+    <!-- نوع المتقدم -->
+    <div class="section-sub">نوع المتقدم</div>
+    <div class="type-grid" id="typeGrid">
+      <div class="type-card selected" onclick="selectType(this,'فرد')">
+        <input type="radio" name="applicantType" value="فرد">
+        <div class="type-icon">🧑‍⚕️</div>
+        <div class="type-name">فرد</div>
+      </div>
+      <div class="type-card" onclick="selectType(this,'فريق أو قسم')">
+        <input type="radio" name="applicantType" value="فريق أو قسم">
+        <div class="type-icon">👥</div>
+        <div class="type-name">فريق أو قسم</div>
+      </div>
+      <div class="type-card" onclick="selectType(this,'جهة صحية كاملة')">
+        <input type="radio" name="applicantType" value="جهة صحية كاملة">
+        <div class="type-icon">🏥</div>
+        <div class="type-name">جهة صحية</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-sub">بيانات الجهة / المتقدم</div>
+
+    <div class="field-group">
+      <div class="field-row">
+        <div>
+          <label>اسم الجهة الصحية <span class="req">*</span></label>
+          <input type="text" id="orgName" placeholder="مثال: مستشفى الملك فهد التخصصي">
+          <div class="error-msg" id="err_orgName">يرجى إدخال اسم الجهة</div>
+        </div>
+        <div>
+          <label>المنطقة الصحية <span class="req">*</span></label>
+          <select id="region">
+            <option value="">— اختر المنطقة —</option>
+            <option>الرياض</option><option>مكة المكرمة</option><option>المدينة المنورة</option>
+            <option>القصيم</option><option>الشرقية</option><option>عسير</option>
+            <option>تبوك</option><option>حائل</option><option>الحدود الشمالية</option>
+            <option>جازان</option><option>نجران</option><option>الباحة</option><option>الجوف</option>
+          </select>
+          <div class="error-msg" id="err_region">يرجى اختيار المنطقة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-row">
+        <div>
+          <label>نوع القطاع <span class="req">*</span></label>
+          <select id="sector">
+            <option value="">— اختر القطاع —</option>
+            <option>حكومي</option><option>خاص</option><option>شبه حكومي</option>
+          </select>
+          <div class="error-msg" id="err_sector">يرجى اختيار القطاع</div>
+        </div>
+        <div>
+          <label>نوع المنشأة <span class="req">*</span></label>
+          <select id="facilityType">
+            <option value="">— اختر النوع —</option>
+            <option>مستشفى عام</option><option>مستشفى تخصصي</option>
+            <option>مركز صحي أولي</option><option>مجمع طبي</option>
+            <option>إدارة صحية</option><option>برنامج صحي</option><option>أخرى</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-sub">بيانات التواصل</div>
+
+    <div class="field-group">
+      <div class="field-row">
+        <div>
+          <label>اسم مقدم الطلب <span class="req">*</span></label>
+          <input type="text" id="contactName" placeholder="الاسم الثلاثي">
+          <div class="error-msg" id="err_contactName">يرجى إدخال الاسم</div>
+        </div>
+        <div>
+          <label>المسمى الوظيفي <span class="req">*</span></label>
+          <input type="text" id="jobTitle" placeholder="مثال: مدير جودة الرعاية الصحية">
+          <div class="error-msg" id="err_jobTitle">يرجى إدخال المسمى الوظيفي</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-row">
+        <div>
+          <label>البريد الإلكتروني <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="example@moh.gov.sa">
+          <div class="error-msg" id="err_email">يرجى إدخال بريد إلكتروني صحيح</div>
+        </div>
+        <div>
+          <label>رقم الجوال <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="05XXXXXXXX">
+          <div class="error-msg" id="err_phone">يرجى إدخال رقم جوال صحيح</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-save" onclick="saveDraft()">💾 حفظ مسودة</button>
+      <button class="btn btn-next" onclick="nextStep(1)">التالي — فئة الجائزة ←</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 2: فئة الجائزة ═══ -->
+  <div class="form-card" id="step2">
+    <div class="card-header">
+      <div class="card-step-num">الخطوة ٢ من ٥</div>
+      <div class="card-title">اختر فئة الجائزة</div>
+      <div class="card-desc">اختر الفئة الأنسب التي تعكس إنجازاتك ومبادراتك المتميزة.</div>
+    </div>
+
+    <div class="category-grid" id="categoryGrid">
+      <div class="category-card" onclick="selectCategory(this,'التميز المؤسسي')">
+        <input type="radio" name="category" value="التميز المؤسسي">
+        <div class="cat-check">✓</div>
+        <div class="cat-icon">🏆</div>
+        <div class="cat-name">التميز المؤسسي</div>
+        <div class="cat-desc">للجهات الصحية التي حققت أداءً مؤسسياً استثنائياً</div>
+      </div>
+      <div class="category-card" onclick="selectCategory(this,'سلامة المرضى')">
+        <input type="radio" name="category" value="سلامة المرضى">
+        <div class="cat-check">✓</div>
+        <div class="cat-icon">🛡️</div>
+        <div class="cat-name">سلامة المرضى</div>
+        <div class="cat-desc">مبادرات تعزيز أمان المريض وتقليل المضاعفات</div>
+      </div>
+      <div class="category-card" onclick="selectCategory(this,'الابتكار الصحي')">
+        <input type="radio" name="category" value="الابتكار الصحي">
+        <div class="cat-check">✓</div>
+        <div class="cat-icon">💡</div>
+        <div class="cat-name">الابتكار الصحي</div>
+        <div class="cat-desc">حلول وأفكار مبتكرة في تقديم أو تطوير الرعاية الصحية</div>
+      </div>
+      <div class="category-card" onclick="selectCategory(this,'الرعاية الأولية')">
+        <input type="radio" name="category" value="الرعاية الأولية">
+        <div class="cat-check">✓</div>
+        <div class="cat-icon">🏥</div>
+        <div class="cat-name">الرعاية الأولية</div>
+        <div class="cat-desc">التميز في تقديم خدمات الرعاية الصحية الأولية للمجتمع</div>
+      </div>
+    </div>
+    <div class="error-msg show" id="err_category" style="display:none;margin-bottom:16px">يرجى اختيار فئة الجائزة</div>
+
+    <div class="divider"></div>
+
+    <div class="field-group">
+      <label>هل سبق لجهتك التقدم لهذه الجائزة؟ <span class="req">*</span></label>
+      <select id="prevApply">
+        <option value="">— اختر —</option>
+        <option value="لا">لا، هذه المرة الأولى</option>
+        <option value="نعم_فزنا">نعم، وفزنا سابقاً</option>
+        <option value="نعم_لم_نفز">نعم، لكن لم نفز</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-back" onclick="prevStep(2)">→ السابق</button>
+      <button class="btn btn-save" onclick="saveDraft()">💾 حفظ</button>
+      <button class="btn btn-next" onclick="nextStep(2)">التالي — تفاصيل المبادرة ←</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 3: تفاصيل المبادرة ═══ -->
+  <div class="form-card" id="step3">
+    <div class="card-header">
+      <div class="card-step-num">الخطوة ٣ من ٥</div>
+      <div class="card-title">تفاصيل المبادرة أو الإنجاز</div>
+      <div class="card-desc">صف مبادرتك أو إنجازك بتفصيل كافٍ يُمكّن لجنة التحكيم من تقييمه بدقة.</div>
+    </div>
+
+    <div class="field-group">
+      <label>عنوان المبادرة / الإنجاز <span class="req">*</span></label>
+      <input type="text" id="initiativeTitle" placeholder="اكتب عنواناً واضحاً ومعبراً">
+      <div class="error-msg" id="err_initiativeTitle">يرجى إدخال عنوان المبادرة</div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-row">
+        <div>
+          <label>تاريخ البدء <span class="req">*</span></label>
+          <input type="text" id="startDate" placeholder="مثال: محرم ١٤٤٤هـ">
+        </div>
+        <div>
+          <label>الحالة الحالية <span class="req">*</span></label>
+          <select id="initStatus">
+            <option value="">— اختر —</option>
+            <option>قيد التنفيذ</option>
+            <option>مكتملة</option>
+            <option>ممتدة ومستمرة</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>وصف المشكلة أو الفرصة <span class="req">*</span></label>
+      <div class="textarea-wrap">
+        <textarea id="problem" placeholder="ما هي المشكلة التي واجهتموها أو الفرصة التي رصدتموها؟" oninput="countChars('problem','count_problem',300)"></textarea>
+        <div class="char-count"><span id="count_problem">0</span>/300</div>
+      </div>
+      <div class="error-msg" id="err_problem">يرجى وصف المشكلة أو الفرصة</div>
+    </div>
+
+    <div class="field-group">
+      <label>الحل المُطبَّق والمنهجية <span class="req">*</span></label>
+      <div class="textarea-wrap">
+        <textarea id="solution" placeholder="كيف تعاملتم مع المشكلة؟ ما الإجراءات والأدوات المستخدمة؟" oninput="countChars('solution','count_solution',500)"></textarea>
+        <div class="char-count"><span id="count_solution">0</span>/500</div>
+      </div>
+      <div class="error-msg" id="err_solution">يرجى وصف الحل المطبق</div>
+    </div>
+
+    <div class="field-group">
+      <label>النتائج والأثر القابل للقياس <span class="req">*</span></label>
+      <div class="textarea-wrap">
+        <textarea id="results" placeholder="ما هي النتائج المحققة؟ أرفق أرقاماً ونسباً ومؤشرات أداء قابلة للقياس..." oninput="countChars('results','count_results',500)"></textarea>
+        <div class="char-count"><span id="count_results">0</span>/500</div>
+      </div>
+      <div class="error-msg" id="err_results">يرجى ذكر النتائج القابلة للقياس</div>
+    </div>
+
+    <div class="field-group">
+      <label>إمكانية التوسع والتطبيق على مستوى أوسع <span class="opt">(اختياري)</span></label>
+      <div class="textarea-wrap">
+        <textarea id="scalability" placeholder="هل يمكن تطبيق هذه المبادرة في جهات صحية أخرى؟ كيف؟" oninput="countChars('scalability','count_scalability',300)"></textarea>
+        <div class="char-count"><span id="count_scalability">0</span>/300</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-sub">التقييم الذاتي</div>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">قيّم مبادرتك وفق المعايير التالية من ١ إلى ١٠:</p>
+
+    <div class="score-wrap">
+      <div class="score-row">
+        <div class="score-label">الأثر على المريض <span>مدى تأثير المبادرة على تجربة المريض وجودة الرعاية</span></div>
+        <div class="score-controls">
+          <button class="score-btn" onclick="changeScore('s1',-1)">−</button>
+          <div class="score-val" id="s1">٥</div>
+          <button class="score-btn" onclick="changeScore('s1',1)">+</button>
+        </div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">الابتكار والإبداع <span>مدى أصالة الفكرة وتميزها</span></div>
+        <div class="score-controls">
+          <button class="score-btn" onclick="changeScore('s2',-1)">−</button>
+          <div class="score-val" id="s2">٥</div>
+          <button class="score-btn" onclick="changeScore('s2',1)">+</button>
+        </div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">الاستدامة <span>قدرة المبادرة على الاستمرار وتحقيق أثر طويل المدى</span></div>
+        <div class="score-controls">
+          <button class="score-btn" onclick="changeScore('s3',-1)">−</button>
+          <div class="score-val" id="s3">٥</div>
+          <button class="score-btn" onclick="changeScore('s3',1)">+</button>
+        </div>
+      </div>
+      <div class="score-row">
+        <div class="score-label">قابلية التطبيق <span>إمكانية التوسع والتعميم على مستوى القطاع</span></div>
+        <div class="score-controls">
+          <button class="score-btn" onclick="changeScore('s4',-1)">−</button>
+          <div class="score-val" id="s4">٥</div>
+          <button class="score-btn" onclick="changeScore('s4',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-back" onclick="prevStep(3)">→ السابق</button>
+      <button class="btn btn-save" onclick="saveDraft()">💾 حفظ</button>
+      <button class="btn btn-next" onclick="nextStep(3)">التالي — المرفقات ←</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 4: المرفقات ═══ -->
+  <div class="form-card" id="step4">
+    <div class="card-header">
+      <div class="card-step-num">الخطوة ٤ من ٥</div>
+      <div class="card-title">المرفقات الداعمة</div>
+      <div class="card-desc">ارفع الوثائق والأدلة التي تدعم طلبك. المرفقات تُعزز قوة الطلب أمام لجنة التحكيم.</div>
+    </div>
+
+    <div class="section-sub">📋 وثائق إلزامية</div>
+
+    <div class="field-group">
+      <label>تقرير الأداء أو الإنجاز <span class="req">*</span></label>
+      <div class="upload-zone" onclick="document.getElementById('file_report').click()" id="zone_report">
+        <div class="upload-icon">📄</div>
+        <div class="upload-title">اضغط لرفع الملف</div>
+        <div class="upload-desc">PDF أو Word — بحد أقصى ١٠ ميغابايت</div>
+        <input type="file" id="file_report" accept=".pdf,.doc,.docx" onchange="handleFile('file_report','zone_report','list_report')">
+        <div class="files-list" id="list_report"></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>خطاب تزكية من الإدارة العليا <span class="req">*</span></label>
+      <div class="upload-zone" onclick="document.getElementById('file_letter').click()" id="zone_letter">
+        <div class="upload-icon">✉️</div>
+        <div class="upload-title">اضغط لرفع الخطاب</div>
+        <div class="upload-desc">PDF — بحد أقصى ٥ ميغابايت</div>
+        <input type="file" id="file_letter" accept=".pdf" onchange="handleFile('file_letter','zone_letter','list_letter')">
+        <div class="files-list" id="list_letter"></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-sub">📎 مرفقات داعمة اختيارية</div>
+
+    <div class="field-group">
+      <label>صور أو مقاطع فيديو توضيحية <span class="opt">(اختياري)</span></label>
+      <div class="upload-zone" onclick="document.getElementById('file_media').click()" id="zone_media">
+        <div class="upload-icon">🖼️</div>
+        <div class="upload-title">اضغط لرفع الصور أو الفيديو</div>
+        <div class="upload-desc">JPG, PNG, MP4 — بحد أقصى ٥٠ ميغابايت</div>
+        <input type="file" id="file_media" accept=".jpg,.jpeg,.png,.mp4" multiple onchange="handleFile('file_media','zone_media','list_media')">
+        <div class="files-list" id="list_media"></div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>بيانات وإحصاءات داعمة <span class="opt">(اختياري)</span></label>
+      <div class="upload-zone" onclick="document.getElementById('file_data').click()" id="zone_data">
+        <div class="upload-icon">📊</div>
+        <div class="upload-title">اضغط لرفع الملف</div>
+        <div class="upload-desc">Excel أو PDF — بحد أقصى ١٠ ميغابايت</div>
+        <input type="file" id="file_data" accept=".xlsx,.xls,.pdf" onchange="handleFile('file_data','zone_data','list_data')">
+        <div class="files-list" id="list_data"></div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-back" onclick="prevStep(4)">→ السابق</button>
+      <button class="btn btn-save" onclick="saveDraft()">💾 حفظ</button>
+      <button class="btn btn-next" onclick="nextStep(4)">التالي — المراجعة والإرسال ←</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 5: المراجعة والإرسال ═══ -->
+  <div class="form-card" id="step5">
+    <div class="card-header">
+      <div class="card-step-num">الخطوة ٥ من ٥</div>
+      <div class="card-title">مراجعة الطلب وإرساله</div>
+      <div class="card-desc">راجع بيانات طلبك قبل الإرسال النهائي. بعد الإرسال لن تتمكن من التعديل.</div>
+    </div>
+
+    <div class="summary-card" id="summaryCard">
+      <div class="summary-title">📋 ملخص الطلب</div>
+      <div class="summary-row"><span class="summary-key">نوع المتقدم</span><span class="summary-val" id="sum_type">—</span></div>
+      <div class="summary-row"><span class="summary-key">اسم الجهة</span><span class="summary-val" id="sum_org">—</span></div>
+      <div class="summary-row"><span class="summary-key">المنطقة الصحية</span><span class="summary-val" id="sum_region">—</span></div>
+      <div class="summary-row"><span class="summary-key">فئة الجائزة</span><span class="summary-val" id="sum_category">—</span></div>
+      <div class="summary-row"><span class="summary-key">عنوان المبادرة</span><span class="summary-val" id="sum_initiative">—</span></div>
+      <div class="summary-row"><span class="summary-key">مقدم الطلب</span><span class="summary-val" id="sum_contact">—</span></div>
+      <div class="summary-row"><span class="summary-key">البريد الإلكتروني</span><span class="summary-val" id="sum_email">—</span></div>
+    </div>
+
+    <div class="declaration-box">
+      أقر بأن جميع المعلومات والبيانات الواردة في هذا النموذج صحيحة ودقيقة، وأن المبادرة المقدمة حقيقية ومنفذة فعلياً من قِبل جهتنا الصحية. وأتعهد بالسماح للجنة التحكيم بالتحقق من صحة هذه المعلومات عند الطلب.
+    </div>
+
+    <div class="checkbox-row">
+      <div class="custom-check" id="check1" onclick="toggleCheck('check1')"></div>
+      <div class="checkbox-label" onclick="toggleCheck('check1')">أقر بصحة جميع المعلومات المدخلة وأتحمل المسؤولية القانونية عنها</div>
+    </div>
+    <div class="checkbox-row">
+      <div class="custom-check" id="check2" onclick="toggleCheck('check2')"></div>
+      <div class="checkbox-label" onclick="toggleCheck('check2')">اطلعت على شروط وأحكام جائزة متأهب الصحة وأوافق عليها</div>
+    </div>
+    <div class="checkbox-row">
+      <div class="custom-check" id="check3" onclick="toggleCheck('check3')"></div>
+      <div class="checkbox-label" onclick="toggleCheck('check3')">أوافق على مشاركة البيانات مع وزارة الصحة لأغراض تطوير القطاع الصحي</div>
+    </div>
+
+    <div class="error-msg" id="err_checks" style="display:none;margin-top:8px">يرجى الموافقة على جميع الشروط قبل الإرسال</div>
+
+    <div class="form-actions">
+      <button class="btn btn-back" onclick="prevStep(5)">→ السابق</button>
+      <button class="btn btn-submit" onclick="submitForm()">🏆 إرسال الطلب الآن</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="successScreen">
+    <div class="success-icon">✅</div>
+    <div class="success-title">تم إرسال طلبك بنجاح!</div>
+    <div class="success-desc">
+      شكراً لتقديمك في جائزة متأهب الصحة. سيتم مراجعة طلبك من قِبل لجنة التحكيم وسيصلك إشعار على بريدك الإلكتروني خلال ٣-٥ أيام عمل.
+    </div>
+    <div class="tracking-box">
+      رقم تتبع طلبك
+      <span class="tracking-num" id="trackingNum">MH-2025-XXXX</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentStep = 1;
+  const scores = { s1: 5, s2: 5, s3: 5, s4: 5 };
+  const arabicNums = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+
+  // ── STEP NAVIGATION ──
+  function goStep(step) {
+    if (step > currentStep) return;
+    showStep(step);
+  }
+
+  function showStep(step) {
+    document.querySelectorAll('.form-card').forEach(c => c.classList.remove('active'));
+    const card = document.getElementById('step' + step);
+    if (card) card.classList.add('active');
+    currentStep = step;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress() {
+    for (let i = 1; i <= 5; i++) {
+      const circle = document.getElementById('sc' + i);
+      const label = document.getElementById('sl_' + i);
+      const line = document.getElementById('sl' + i);
+
+      circle.classList.remove('active', 'done');
+      label.classList.remove('active', 'done');
+      if (line) line.classList.remove('done');
+
+      if (i < currentStep) {
+        circle.classList.add('done');
+        circle.textContent = '✓';
+        label.classList.add('done');
+        if (line) line.classList.add('done');
+      } else if (i === currentStep) {
+        circle.classList.add('active');
+        circle.textContent = ['٠','١','٢','٣','٤','٥'][i];
+        label.classList.add('active');
+      } else {
+        circle.textContent = ['٠','١','٢','٣','٤','٥'][i];
+      }
+    }
+  }
+
+  function nextStep(from) {
+    if (!validateStep(from)) return;
+    if (from === 4) buildSummary();
+    showStep(from + 1);
+  }
+
+  function prevStep(from) { showStep(from - 1); }
+
+  // ── VALIDATION ──
+  function validateStep(step) {
+    let valid = true;
+
+    function check(id, errId, condition) {
+      const el = document.getElementById(id);
+      const err = document.getElementById(errId);
+      if (condition) {
+        if (el) el.classList.remove('error');
+        if (err) err.classList.remove('show');
+      } else {
+        if (el) el.classList.add('error');
+        if (err) err.classList.add('show');
+        valid = false;
+      }
+    }
+
+    if (step === 1) {
+      check('orgName', 'err_orgName', document.getElementById('orgName').value.trim() !== '');
+      check('region', 'err_region', document.getElementById('region').value !== '');
+      check('sector', 'err_sector', document.getElementById('sector').value !== '');
+      check('contactName', 'err_contactName', document.getElementById('contactName').value.trim() !== '');
+      check('jobTitle', 'err_jobTitle', document.getElementById('jobTitle').value.trim() !== '');
+      const emailVal = document.getElementById('email').value;
+      check('email', 'err_email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal));
+      check('phone', 'err_phone', /^05\d{8}$/.test(document.getElementById('phone').value));
+    }
+
+    if (step === 2) {
+      const catSelected = document.querySelector('#categoryGrid .category-card.selected');
+      const catErr = document.getElementById('err_category');
+      if (!catSelected) {
+        catErr.style.display = 'block';
+        valid = false;
+      } else {
+        catErr.style.display = 'none';
+      }
+    }
+
+    if (step === 3) {
+      check('initiativeTitle', 'err_initiativeTitle', document.getElementById('initiativeTitle').value.trim() !== '');
+      check('problem', 'err_problem', document.getElementById('problem').value.trim() !== '');
+      check('solution', 'err_solution', document.getElementById('solution').value.trim() !== '');
+      check('results', 'err_results', document.getElementById('results').value.trim() !== '');
+    }
+
+    return valid;
+  }
+
+  // ── CATEGORY SELECT ──
+  function selectCategory(card, name) {
+    document.querySelectorAll('#categoryGrid .category-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    card.querySelector('input').checked = true;
+  }
+
+  // ── TYPE SELECT ──
+  function selectType(card, name) {
+    document.querySelectorAll('#typeGrid .type-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  }
+
+  // ── SCORES ──
+  function changeScore(id, delta) {
+    scores[id] = Math.min(10, Math.max(1, scores[id] + delta));
+    document.getElementById(id).textContent = arabicNums[scores[id]];
+  }
+
+  // ── CHAR COUNT ──
+  function countChars(inputId, countId, max) {
+    const len = document.getElementById(inputId).value.length;
+    document.getElementById(countId).textContent = len;
+  }
+
+  // ── FILE UPLOAD ──
+  function handleFile(inputId, zoneId, listId) {
+    const input = document.getElementById(inputId);
+    const zone = document.getElementById(zoneId);
+    const list = document.getElementById(listId);
+    const files = Array.from(input.files);
+
+    zone.classList.add('has-files');
+    list.innerHTML = '';
+
+    files.forEach(f => {
+      const item = document.createElement('div');
+      item.className = 'file-item';
+      item.innerHTML = `<span>📎</span><span class="file-name">${f.name}</span><span class="file-remove" onclick="removeFile('${listId}', this.parentElement, '${zoneId}')">✕</span>`;
+      list.appendChild(item);
+    });
+  }
+
+  function removeFile(listId, item, zoneId) {
+    item.remove();
+    const list = document.getElementById(listId);
+    if (list.children.length === 0) document.getElementById(zoneId).classList.remove('has-files');
+  }
+
+  // ── CHECKBOXES ──
+  function toggleCheck(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('checked');
+    if (el.classList.contains('checked')) el.textContent = '✓';
+    else el.textContent = '';
+  }
+
+  // ── SUMMARY ──
+  function buildSummary() {
+    const typeCard = document.querySelector('#typeGrid .type-card.selected .type-name');
+    const catCard = document.querySelector('#categoryGrid .category-card.selected .cat-name');
+
+    document.getElementById('sum_type').textContent = typeCard ? typeCard.textContent : '—';
+    document.getElementById('sum_org').textContent = document.getElementById('orgName').value || '—';
+    document.getElementById('sum_region').textContent = document.getElementById('region').value || '—';
+    document.getElementById('sum_category').textContent = catCard ? catCard.textContent : '—';
+    document.getElementById('sum_initiative').textContent = document.getElementById('initiativeTitle').value || '—';
+    document.getElementById('sum_contact').textContent = document.getElementById('contactName').value || '—';
+    document.getElementById('sum_email').textContent = document.getElementById('email').value || '—';
+  }
+
+  // ── SUBMIT ──
+  function submitForm() {
+    const checks = ['check1', 'check2', 'check3'];
+    const allChecked = checks.every(id => document.getElementById(id).classList.contains('checked'));
+
+    if (!allChecked) {
+      document.getElementById('err_checks').style.display = 'block';
+      return;
+    }
+
+    // Generate tracking number
+    const num = 'MH-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('trackingNum').textContent = num;
+
+    document.getElementById('step5').style.display = 'none';
+    document.querySelector('.progress-wrap').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── DRAFT ──
+  function saveDraft() {
+    const btn = event.target;
+    btn.textContent = '✅ تم الحفظ';
+    setTimeout(() => { btn.textContent = '💾 حفظ مسودة'; }, 2000);
+  }
+</script>
+</body>
+</html>
